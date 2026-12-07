@@ -1,0 +1,25 @@
+<c:set var="ctx" value="${pageContext.request.contextPath}"/>
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title><c:out value="${pageTitle}"/> — Application Commerciale</title>
+    <link rel="stylesheet" href="${ctx}/assets/css/app.css">
+</head>
+<body>
+<div class="auth-wrap">
+    <div class="auth-card">
+        <div class="brand">
+            <div class="brand-logo">GV</div>
+            <div>
+                <div class="brand-name">GestVentes</div>
+                <div class="brand-sub">Application commerciale JEE</div>
+            </div>
+        </div>
+        <c:if test="${not empty erreur}">
+            <div class="flash flash-error"><c:out value="${erreur}"/></div>
+        </c:if>
+        <c:if test="${not empty succes}">
+            <div class="flash flash-success"><c:out value="${succes}"/></div>
+        </c:if>

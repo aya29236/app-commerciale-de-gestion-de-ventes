@@ -1,0 +1,13 @@
+<c:if test="${totalPages > 1}">
+    <c:set var="sep" value="${fn:contains(paginationUrl, '?') ? '&amp;' : '?'}"/>
+    <div class="pagination">
+        <c:if test="${page > 1}">
+            <a href="${paginationUrl}${sep}page=${page - 1}">&lsaquo; Précédent</a>
+        </c:if>
+        <span class="current">Page ${page} / ${totalPages}</span>
+        <c:if test="${page < totalPages}">
+            <a href="${paginationUrl}${sep}page=${page + 1}">Suivant &rsaquo;</a>
+        </c:if>
+        <span class="muted">${total} résultat(s)</span>
+    </div>
+</c:if>

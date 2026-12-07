@@ -1,0 +1,91 @@
+<c:set var="ctx" value="${pageContext.request.contextPath}"/>
+<c:set var="u" value="${sessionScope.utilisateurConnecte}"/>
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title><c:out value="${pageTitle}"/> — Application Commerciale</title>
+    <link rel="stylesheet" href="${ctx}/assets/css/app.css">
+</head>
+<body>
+<div class="layout">
+    <aside class="sidebar" id="sidebar">
+        <div class="brand">
+            <div class="brand-logo">GV</div>
+            <div>
+                <div class="brand-name">GestVentes</div>
+                <div class="brand-sub">ISGT · JEE</div>
+            </div>
+        </div>
+        <nav>
+            <a class="${activeMenu eq 'dashboard' ? 'active' : ''}" href="${ctx}/tableau-de-bord">Tableau de bord</a>
+
+            <div class="nav-section">Ventes</div>
+            <a class="${activeMenu eq 'commandes' ? 'active' : ''}" href="${ctx}/commandes">Commandes clients</a>
+            <c:if test="${u.role eq 'ADMINISTRATEUR' or u.role eq 'COMMERCIAL' or u.role eq 'COMPTABLE'}">
+                <a class="${activeMenu eq 'coupons' ? 'active' : ''}" href="${ctx}/coupons">Coupons</a>
+                <a class="${activeMenu eq 'clients' ? 'active' : ''}" href="${ctx}/clients">Clients</a>
+            </c:if>
+
+            <div class="nav-section">Catalogue</div>
+            <a class="${activeMenu eq 'produits' ? 'active' : ''}" href="${ctx}/produits">Produits</a>
+            <a class="${activeMenu eq 'categories' ? 'active' : ''}" href="${ctx}/categories">Catégories</a>
+
+            <div class="nav-section">Logistique</div>
+            <a class="${activeMenu eq 'bls' ? 'active' : ''}" href="${ctx}/bons-livraison">Bons de livraison</a>
+            <a class="${activeMenu eq 'retours' ? 'active' : ''}" href="${ctx}/retours">Retours</a>
+            <a class="${activeMenu eq 'stock' ? 'active' : ''}" href="${ctx}/stock">Stock &amp; mouvements</a>
+
+            <div class="nav-section">Achats</div>
+            <a class="${activeMenu eq 'achats' ? 'active' : ''}" href="${ctx}/achats">Commandes d'achat</a>
+            <a class="${activeMenu eq 'fournisseurs' ? 'active' : ''}" href="${ctx}/fournisseurs">Fournisseurs</a>
+            <a class="${activeMenu eq 'receptions' ? 'active' : ''}" href="${ctx}/receptions">Réceptions</a>
+            <c:if test="${u.role eq 'ADMINISTRATEUR' or u.role eq 'COMPTABLE'}">
+                <a class="${activeMenu eq 'factures-fournisseurs' ? 'active' : ''}" href="${ctx}/factures-fournisseurs">Factures fournisseurs</a>
+            </c:if>
+
+            <div class="nav-section">Finance</div>
+            <c:if test="${u.role eq 'ADMINISTRATEUR' or u.role eq 'COMPTABLE' or u.role eq 'COMMERCIAL'}">
+                <a class="${activeMenu eq 'factures' ? 'active' : ''}" href="${ctx}/factures">Factures clients</a>
+                <a class="${activeMenu eq 'avoirs' ? 'active' : ''}" href="${ctx}/avoirs">Avoirs</a>
+            </c:if>
+            <c:if test="${u.role eq 'ADMINISTRATEUR' or u.role eq 'COMPTABLE'}">
+                <a class="${activeMenu eq 'paiements' ? 'active' : ''}" href="${ctx}/paiements">Paiements</a>
+                <a class="${activeMenu eq 'remboursements' ? 'active' : ''}" href="${ctx}/remboursements">Remboursements</a>
+            </c:if>
+
+            <div class="nav-section">Pilotage</div>
+            <a class="${activeMenu eq 'rapports' ? 'active' : ''}" href="${ctx}/rapports">Rapports &amp; exports</a>
+            <c:if test="${u.role eq 'ADMINISTRATEUR' or u.role eq 'COMPTABLE'}">
+                <a class="${activeMenu eq 'audit' ? 'active' : ''}" href="${ctx}/audit">Journal d'audit</a>
+            </c:if>
+            <c:if test="${u.role eq 'ADMINISTRATEUR'}">
+                <div class="nav-section">Administration</div>
+                <a class="${activeMenu eq 'utilisateurs' ? 'active' : ''}" href="${ctx}/admin/utilisateurs">Utilisateurs</a>
+                <a class="${activeMenu eq 'parametres' ? 'active' : ''}" href="${ctx}/admin/parametres">Paramètres TVA &amp; paiement</a>
+            </c:if>
+        </nav>
+    </aside>
+
+    <div class="main">
+        <header class="topbar">
+            <button type="button" class="menu-toggle" aria-label="Menu"
+                    onclick="document.getElementById('sidebar').classList.toggle('open')">&#9776;</button>
+            <div class="topbar-title"><c:out value="${pageTitle}"/></div>
+            <div class="topbar-user">
+                <span class="who"><c:out value="${u.nomComplet}"/></span>
+                <span class="role"><c:out value="${u.role}"/></span>
+                <a href="${ctx}/mon-compte">Mon compte</a>
+                <a href="${ctx}/deconnexion">Déconnexion</a>
+            </div>
+        </header>
+        <main class="content">
+            <c:if test="${not empty sessionScope.flashSucces}">
+                <div class="flash flash-success"><c:out value="${sessionScope.flashSucces}"/></div>
+                <c:remove var="flashSucces" scope="session"/>
+            </c:if>
+            <c:if test="${not empty sessionScope.flashErreur}">
+                <div class="flash flash-error"><c:out value="${sessionScope.flashErreur}"/></div>
+                <c:remove var="flashErreur" scope="session"/>
+            </c:if>
